@@ -21,7 +21,10 @@ public class RecurringManager {
         try (BufferedReader br = new BufferedReader(new FileReader(file))) {
             String line;
             while ((line = br.readLine()) != null) {
-                rules.add(RecurringEvent.fromCsv(line));
+                RecurringEvent rule = RecurringEvent.fromCsv(line);
+                if (rule != null) {
+                    rules.add(rule);
+                }
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -46,6 +49,11 @@ public class RecurringManager {
 
     public void add(RecurringEvent r) {
         rules.add(r);
+        save();
+    }
+    
+    public void remove(int eventId) {
+        rules.removeIf(r -> r.getEventId() == eventId);
         save();
     }
 
